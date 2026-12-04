@@ -25,7 +25,7 @@ jobs:
         run: cargo build --release
 
       - name: Upload Windows EXE
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: cf-warp-wireguard-gen-windows
           path: target/release/cf-warp-wireguard-gen.exe
