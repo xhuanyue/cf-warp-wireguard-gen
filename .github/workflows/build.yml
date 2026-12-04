@@ -1,0 +1,31 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ master, main ]
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Install NASM
+        run: choco install nasm -y
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Update aws-lc-sys for compatibility
+        run: cargo update -p aws-lc-sys
+
+      - name: Build release binary
+        run: cargo build --release
+
+      - name: Upload Windows EXE
+        uses: actions/upload-artifact@v5
+        with:
+          name: cf-warp-wireguard-gen-windows
+          path: target/release/cf-warp-wireguard-gen.exe
