@@ -1,3 +1,6 @@
+[English](/README.md) | | [中文](/README.zh_CN.md)
+
+
 # cf-warp-wireguard-gen
 
 A CLI tool to generate WireGuard configuration files for Cloudflare WARP.
@@ -13,17 +16,14 @@ A CLI tool to generate WireGuard configuration files for Cloudflare WARP.
 
 ### From source
 
-```bash
-cargo install --path .
-```
-
-### Build from source
+- Open the folder containing cf-warp-wireguard-gen.exe. In an empty area of the folder, hold down the Shift key and right-click, then select “Open PowerShell window here” (or “Open in Terminal”).
+- Enter the following command (replace <Paste Your JWT_TOKEN> with the string you just copied), then press Enter.
 
 ```bash
-cargo build --release
-```
+.\cf-warp-wireguard-gen.exe --teams-jwt "<粘贴你的JWT_TOKEN>" --device-name "Windows-PC" > wg-teams.conf
+``` 
 
-The binary will be available at `target/release/cf-warp-wireguard-gen`.
+
 
 ## Usage
 
